@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { useImmer } from "use-immer";
+import TaskForm from "./TaskForm";
+import TaskList from "./TaskList";
 
 export default function Task() {
   const [item, setItem] = useState<string>("");
@@ -20,25 +22,12 @@ export default function Task() {
 
   return (
     <div>
-      <h1>Create Task</h1>
-
-      <form>
-        <input
-          type="text"
-          placeholder="Task name"
-          name="newtask"
-          value={item}
-          onChange={handleChange}
-        />
-        <button onClick={handleClick}>Add</button>
-      </form>
-
-      <h2>List Task</h2>
-      <ul>
-        {items.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
-      </ul>
+      <TaskForm
+        item={item}
+        handleChange={handleChange}
+        handleClick={handleClick}
+      />
+      <TaskList items={items} />
     </div>
   );
 }
