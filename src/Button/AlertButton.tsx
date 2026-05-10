@@ -5,7 +5,8 @@ export default function AlertButton({
   text: string;
   message: string;
 }) {
-  const handle = () => {
+  const handle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    console.info(e);
     alert(message);
   };
 
