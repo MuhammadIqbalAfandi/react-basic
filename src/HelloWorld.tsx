@@ -8,11 +8,23 @@ function HelloWorld() {
 }
 
 function HeaderHelloWorld() {
-  return <h1>Hello, World!</h1>;
+  const text: string = "Hello, World!";
+  const titleStyle: React.CSSProperties = {
+    color: "black",
+    backgroundColor: "aqua",
+  };
+
+  return <h1 style={titleStyle}>{text.toLocaleUpperCase()}</h1>;
 }
 
 function ParagraphHelloWorld() {
-  return <p>Yeaa, you are awesome!</p>;
+  const text: string = "Yeaa, you are awesome!";
+
+  return (
+    <p style={{ color: "aqua", backgroundColor: "black" }}>
+      {text.toLocaleUpperCase()}
+    </p>
+  );
 }
 
 export default HelloWorld;
