@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useImmer } from "use-immer";
 
 type Contact = {
   name: string;
   message: string;
+  [key: string]: string;
 };
 
 const initialValues: Contact = {
@@ -11,12 +12,11 @@ const initialValues: Contact = {
 };
 
 export default function ContactForm() {
-  const [contact, setContact] = useState<Contact>(initialValues);
+  const [contact, setContact] = useImmer<Contact>(initialValues);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    setContact({
-      ...contact,
-      [e.target.name]: e.target.value,
+    setContact((draft) => {
+      draft[e.target.name] = e.target.value;
     });
   }
 
