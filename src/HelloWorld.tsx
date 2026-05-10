@@ -1,14 +1,18 @@
 function HelloWorld() {
+  const props = {
+    textHeader: "Hello, World!",
+    textParagraph: "Yeaa, you are awesome!",
+  };
+
   return (
     <>
-      <HeaderHelloWorld />
-      <ParagraphHelloWorld />
+      <HeaderHelloWorld text="Hello World!" />
+      <ParagraphHelloWorld {...props} />
     </>
   );
 }
 
-function HeaderHelloWorld() {
-  const text: string = "Hello, World!";
+function HeaderHelloWorld({ text = "Hello, World!" }: { text: string }) {
   const titleStyle: React.CSSProperties = {
     color: "black",
     backgroundColor: "aqua",
@@ -17,12 +21,14 @@ function HeaderHelloWorld() {
   return <h1 style={titleStyle}>{text.toLocaleUpperCase()}</h1>;
 }
 
-function ParagraphHelloWorld() {
-  const text: string = "Yeaa, you are awesome!";
-
+function ParagraphHelloWorld({
+  textParagraph = "Yeaa, you are awesome!",
+}: {
+  textParagraph: string;
+}) {
   return (
     <p style={{ color: "aqua", backgroundColor: "black" }}>
-      {text.toLocaleUpperCase()}
+      {textParagraph.toLocaleUpperCase()}
     </p>
   );
 }
